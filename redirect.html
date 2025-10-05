@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+const params = new URLSearchParams(location.hash.substring(1));
+const token = params.get('access_token');
+if (token) {
+  try { window.opener && window.opener.postMessage({ token }, '*'); } catch(e) {}
+  document.body.innerHTML = '<p>Токен получен. Скопируйте его и вставьте в плагин:</p><pre>'+token+'</pre>';
+} else {
+  document.body.innerHTML = '<p>Не удалось получить токен из URL.</p>';
+}
+</script>
+</body>
+</html>
